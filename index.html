@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 01: Digital Overload & Screen Habits | B2 Dogme Fluency</title>
+  <!-- Google Fonts: Fraunces (Editorial Serif) & Plus Jakarta Sans (Clean Modern Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF8F5',
+            sand: '#F2EFE9',
+            borderWarm: '#E6E2DA',
+            charcoal: '#1F2421',
+            muted: '#5C635E',
+            terracotta: '#C85A32',
+            terracottaLight: '#F9ECE7',
+            sage: '#3D6B5E',
+            sageLight: '#E8F0ED',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1F2421;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6D1C7;
+      border-radius: 9999px;
+    }
+    /* 3D Flashcard Flip Mechanics */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    /* Range Slider Styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #E6E2DA;
+      height: 8px;
+      border-radius: 999px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #C85A32;
+      cursor: pointer;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(31, 36, 33, 0.2);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    /* Smooth panel fade */
+    .stage-panel {
+      animation: fadeSlideUp 0.35s ease forwards;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-terracottaLight selection:text-terracotta">
+
+  <!-- TOP HEADER & LESSON CONTROLS -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-borderWarm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Lesson Title -->
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-terracotta text-white font-serif font-bold text-lg shadow-sm">
+          01
+        </span>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-terracotta">B2 Dogme Fluency</span>
+            <span class="text-xs text-muted">•</span>
+            <span class="text-xs font-medium text-muted">60 Min Session</span>
+          </div>
+          <h1 class="font-serif text-lg sm:text-xl font-semibold text-charcoal leading-tight">
+            Digital Overload &amp; Screen Habits
+          </h1>
+        </div>
+      </div>
+
+      <!-- Right Utility Controls: Lesson Timer + Teacher Mode Toggle -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Built-in 60m Session Timer -->
+        <div class="flex items-center gap-1.5 bg-white border border-borderWarm rounded-xl px-3 py-1.5 shadow-xs">
+          <span class="w-2 h-2 rounded-full bg-sage animate-pulse" id="timer-dot"></span>
+          <span id="lesson-timer-display" class="font-mono text-sm font-semibold text-charcoal tabular-nums">60:00</span>
+          <button onclick="toggleLessonTimer()" id="timer-toggle-btn" class="ml-1 text-xs font-semibold px-2 py-0.5 rounded-lg bg-sand hover:bg-borderWarm text-charcoal transition">
+            Start
+          </button>
+          <button onclick="resetLessonTimer()" title="Reset 60m Timer" class="text-xs text-muted hover:text-charcoal px-1 transition">
+            ↺
+          </button>
+        </div>
+
+        <!-- Teacher Mode / Student View Switch -->
+        <button onclick="toggleTeacherMode()" id="teacher-mode-btn" class="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-borderWarm bg-white hover:bg-sand text-xs sm:text-sm font-semibold text-charcoal shadow-xs transition">
+          <span id="mode-indicator" class="w-2.5 h-2.5 rounded-full bg-muted"></span>
+          <span id="mode-label">Student View</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 5-STAGE NAVIGATION STEPPER -->
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 pb-3 overflow-x-auto">
+      <div class="flex items-center gap-2 min-w-max">
+        <button onclick="switchStage(1)" id="nav-stage-1" class="stage-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border border-terracotta bg-terracotta text-white shadow-xs">
+          <span>1. Cold Open</span>
+          <span class="opacity-80 text-[11px] font-normal">10m</span>
+        </button>
+        <button onclick="switchStage(2)" id="nav-stage-2" class="stage-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border border-borderWarm bg-white text-muted hover:text-charcoal hover:bg-sand">
+          <span>2. Dogme Capture</span>
+          <span class="opacity-75 text-[11px] font-normal">15m</span>
+        </button>
+        <button onclick="switchStage(3)" id="nav-stage-3" class="stage-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border border-borderWarm bg-white text-muted hover:text-charcoal hover:bg-sand">
+          <span>3. Chunk Vault</span>
+          <span class="opacity-75 text-[11px] font-normal">15m</span>
+        </button>
+        <button onclick="switchStage(4)" id="nav-stage-4" class="stage-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border border-borderWarm bg-white text-muted hover:text-charcoal hover:bg-sand">
+          <span>4. Practice Lab</span>
+          <span class="opacity-75 text-[11px] font-normal">15m</span>
+        </button>
+        <button onclick="switchStage(5)" id="nav-stage-5" class="stage-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border border-borderWarm bg-white text-muted hover:text-charcoal hover:bg-sand">
+          <span>5. Pocket Recap</span>
+          <span id="nav-saved-badge" class="px-1.5 py-0.2 rounded-full bg-terracottaLight text-terracotta text-[11px] font-bold">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN WORKSPACE CONTAINER -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ========================================================= -->
+    <!-- STAGE 1: COLD OPEN (0–10 MIN)                             -->
+    <!-- ========================================================= -->
+    <section id="stage-1" class="stage-panel space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-borderWarm pb-5">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-terracotta bg-terracottaLight px-2.5 py-1 rounded-lg mb-2">
+            Stage 01 • Warm-Up &amp; Instant Reaction (0–10 min)
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">
+            Screen-Time Confessions
+          </h2>
+          <p class="text-sm sm:text-base text-muted mt-1 max-w-2xl">
+            Pick a confession card below, rate how painfully accurate it is for your week, and talk through the story behind it—no preparation needed.
+          </p>
+        </div>
+        <button onclick="switchStage(2)" class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-charcoal text-white text-sm font-semibold hover:bg-charcoal/90 transition shadow-xs">
+          Next: Dogme Capture →
+        </button>
+      </div>
+
+      <!-- Teacher Facilitation Note (Hidden in Student View) -->
+      <div class="teacher-note hidden bg-sageLight/70 border border-sage/30 rounded-2xl p-4 text-sm text-charcoal">
+        <div class="flex items-start gap-3">
+          <span class="text-lg">🎓</span>
+          <div>
+            <p class="font-semibold text-sage">Dogme Facilitation Tip (Stage 1):</p>
+            <p class="text-muted mt-0.5 leading-relaxed">
+              Do <strong>not</strong> pre-teach vocabulary yet. Let her react naturally to 2–3 cards. Listen closely for moments where she pauses to build a complex clause or uses flat textbook phrasing (e.g., <em>"I watched videos for a very long time"</em> or <em>"I felt very angry"</em>). Jot those down—you'll upgrade them together in Stage 2.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Interactive Confession Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="confession-cards-grid">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Interactive Relatability Meter & Speaking Follow-Up -->
+      <div class="bg-white border border-borderWarm rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sage">Active Prompt</span>
+            <h3 id="active-confession-title" class="font-serif text-xl font-semibold text-charcoal mt-0.5">
+              Select a card above to unpack it
+            </h3>
+          </div>
+          <span id="relatability-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-terracottaLight text-terracotta">
+            Guilt Level: 7 / 10
+          </span>
+        </div>
+
+        <p id="active-confession-followup" class="text-sm sm:text-base text-muted leading-relaxed">
+          Click any of the four screen-time scenarios above to reveal a follow-up speaking prompt.
+        </p>
+
+        <!-- Slider -->
+        <div class="pt-2">
+          <div class="flex justify-between text-xs font-semibold text-muted mb-2">
+            <span>1 — Never happens to me</span>
+            <span>5 — Occasionally guilty</span>
+            <span>10 — Calling me out personally</span>
+          </div>
+          <input type="range" id="relatability-slider" min="1" max="10" value="7" oninput="updateRelatability(this.value)" class="w-full cursor-pointer" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 2: DOGME EMERGENT CAPTURE BOARD (10–25 MIN)         -->
+    <!-- ========================================================= -->
+    <section id="stage-2" class="stage-panel hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-borderWarm pb-5">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-terracotta bg-terracottaLight px-2.5 py-1 rounded-lg mb-2">
+            Stage 02 • Live Speech Upgrade (10–25 min)
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">
+            Dogme Emergent Capture Board
+          </h2>
+          <p class="text-sm sm:text-base text-muted mt-1 max-w-2xl">
+            Turn flat, literal sentences from our conversation into effortless, native-like chunks. Click any sample row to reveal its upgrade, or log live phrases below.
+          </p>
+        </div>
+        <button onclick="switchStage(3)" class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-charcoal text-white text-sm font-semibold hover:bg-charcoal/90 transition shadow-xs">
+          Next: The Chunk Vault →
+        </button>
+      </div>
+
+      <!-- Teacher Note -->
+      <div class="teacher-note hidden bg-sageLight/70 border border-sage/30 rounded-2xl p-4 text-sm text-charcoal">
+        <div class="flex items-start gap-3">
+          <span class="text-lg">🎓</span>
+          <div>
+            <p class="font-semibold text-sage">Dogme Facilitation Tip (Stage 2):</p>
+            <p class="text-muted mt-0.5 leading-relaxed">
+              Type her exact wording on the left as she speaks, then co-construct a punchier version on the right. Have her repeat the upgraded chunk out loud <strong>three times</strong> at natural speed so her mouth gets used to the rhythm before moving on. Any phrase added here automatically flows into her Stage 5 Pocket Recap!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Live Phrase Form -->
+      <div class="bg-white border border-borderWarm rounded-2xl p-4 sm:p-5 shadow-xs">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-muted mb-3">+ Capture Live Phrase from Today's Chat</h3>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-5">
+            <input type="text" id="dogme-flat-input" placeholder="What was said (e.g., I couldn't stop looking at my phone)" class="w-full px-3.5 py-2.5 rounded-xl border border-borderWarm bg-cream/60 text-sm focus:outline-none focus:border-terracotta" />
+          </div>
+          <div class="md:col-span-5">
+            <input type="text" id="dogme-upgrade-input" placeholder="Natural chunk upgrade (e.g., I was completely glued to my screen)" class="w-full px-3.5 py-2.5 rounded-xl border border-borderWarm bg-cream/60 text-sm focus:outline-none focus:border-terracotta" />
+          </div>
+          <div class="md:col-span-2">
+            <button onclick="addDogmeEntry()" class="w-full h-full px-4 py-2.5 rounded-xl bg-terracotta hover:bg-terracotta/90 text-white text-sm font-semibold transition shadow-xs">
+              + Add Phrase
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Capture Table / Cards -->
+      <div class="space-y-3" id="dogme-capture-list">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 3: THE CHUNK VAULT (25–40 MIN)                      -->
+    <!-- ========================================================= -->
+    <section id="stage-3" class="stage-panel hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-borderWarm pb-5">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-terracotta bg-terracottaLight px-2.5 py-1 rounded-lg mb-2">
+            Stage 03 • Ready-Made Fluency Blocks (25–40 min)
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">
+            The Chunk Vault
+          </h2>
+          <p class="text-sm sm:text-base text-muted mt-1 max-w-2xl">
+            Click any card to flip it for natural context and sentence stress. Star (<span class="text-terracotta font-semibold">★</span>) the chunks that fit your personal speaking style.
+          </p>
+        </div>
+        <button onclick="switchStage(4)" class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-charcoal text-white text-sm font-semibold hover:bg-charcoal/90 transition shadow-xs">
+          Next: Practice Lab →
+        </button>
+      </div>
+
+      <!-- Teacher Note -->
+      <div class="teacher-note hidden bg-sageLight/70 border border-sage/30 rounded-2xl p-4 text-sm text-charcoal">
+        <div class="flex items-start gap-3">
+          <span class="text-lg">🎓</span>
+          <div>
+            <p class="font-semibold text-sage">Dogme Facilitation Tip (Stage 3):</p>
+            <p class="text-muted mt-0.5 leading-relaxed">
+              Don't force her to memorize all 12. Ask her to pick <strong>2 favorites per tab</strong> that sound like something she'd genuinely say in her native language. Focus on <strong>Tab C (Stalling &amp; Fluency Fillers)</strong> to eliminate awkward silence while she plans her next thought.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Category Tabs -->
+      <div class="flex flex-wrap gap-2">
+        <button onclick="filterChunkTab('hyperbole')" id="chunk-tab-hyperbole" class="chunk-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-charcoal text-white shadow-xs transition">
+          A. Exaggeration &amp; Hyperbole
+        </button>
+        <button onclick="filterChunkTab('collocations')" id="chunk-tab-collocations" class="chunk-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white border border-borderWarm text-muted hover:text-charcoal transition">
+          B. Vivid Collocations &amp; Slang
+        </button>
+        <button onclick="filterChunkTab('fillers')" id="chunk-tab-fillers" class="chunk-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white border border-borderWarm text-muted hover:text-charcoal transition">
+          C. Stalling &amp; Fluency Fillers
+        </button>
+      </div>
+
+      <!-- 4 Flashcards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="chunk-cards-grid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 4: INTERACTIVE PRACTICE LAB (40–55 MIN)             -->
+    <!-- ========================================================= -->
+    <section id="stage-4" class="stage-panel hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-borderWarm pb-5">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-terracotta bg-terracottaLight px-2.5 py-1 rounded-lg mb-2">
+            Stage 04 • Active Production &amp; Drills (40–55 min)
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">
+            Interactive Practice Lab
+          </h2>
+          <p class="text-sm sm:text-base text-muted mt-1 max-w-2xl">
+            Three hands-on exercises to move chunks from passive recognition into fast, automatic speech.
+          </p>
+        </div>
+        <button onclick="switchStage(5)" class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-charcoal text-white text-sm font-semibold hover:bg-charcoal/90 transition shadow-xs">
+          Next: Pocket Recap →
+        </button>
+      </div>
+
+      <!-- Exercise Switcher Sub-Tabs -->
+      <div class="flex flex-wrap gap-2 bg-sand p-1.5 rounded-2xl border border-borderWarm">
+        <button onclick="switchLabExercise(1)" id="lab-tab-1" class="lab-tab-btn flex-1 min-w-[160px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-charcoal shadow-xs transition">
+          1. Flat → Vivid Upgrade
+        </button>
+        <button onclick="switchLabExercise(2)" id="lab-tab-2" class="lab-tab-btn flex-1 min-w-[160px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-muted hover:text-charcoal transition">
+          2. Collocation &amp; Gap Match
+        </button>
+        <button onclick="switchLabExercise(3)" id="lab-tab-3" class="lab-tab-btn flex-1 min-w-[160px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-muted hover:text-charcoal transition">
+          3. 60-Second Rant Spinner
+        </button>
+      </div>
+
+      <!-- EXERCISE 1: FLAT TO VIVID UPGRADE -->
+      <div id="lab-exercise-1" class="space-y-4">
+        <div class="bg-white border border-borderWarm rounded-2xl p-5 shadow-xs">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-serif text-lg font-semibold text-charcoal">Exercise 1: Flat to Vivid Sentence Transformer</h3>
+            <span class="text-xs font-semibold text-muted">6 Speaking Transformations</span>
+          </div>
+          <p class="text-sm text-muted">
+            Read each plain sentence, say your upgraded version out loud using the suggested chunk cue, then reveal two natural options (Neutral Idiomatic vs. Expressive Hyperbole).
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="transformer-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- EXERCISE 2: CONTEXT GAP-FILL & COLLOCATION MATCH -->
+      <div id="lab-exercise-2" class="hidden space-y-4">
+        <div class="bg-white border border-borderWarm rounded-2xl p-5 shadow-xs flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-serif text-lg font-semibold text-charcoal">Exercise 2: Natural Collocation &amp; Preposition Match</h3>
+            <p class="text-sm text-muted">
+              Click the exact word that completes each natural conversational chunk.
+            </p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="quiz-score-badge" class="px-3 py-1.5 rounded-xl bg-sageLight text-sage text-xs font-bold">
+              Score: 0 / 6
+            </span>
+            <button onclick="resetCollocationQuiz()" class="text-xs font-semibold text-muted hover:text-charcoal underline">
+              Reset
+            </button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="collocation-quiz-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- EXERCISE 3: 60-SECOND RANT / HOT-TAKE SPINNER -->
+      <div id="lab-exercise-3" class="hidden space-y-5">
+        <div class="bg-white border border-borderWarm rounded-2xl p-6 sm:p-8 shadow-xs">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-borderWarm">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Spontaneous Fluency Challenge</span>
+              <h3 class="font-serif text-2xl font-semibold text-charcoal mt-1">The 60-Second Hot-Take Spinner</h3>
+              <p class="text-sm text-muted mt-1">
+                Spin for a spicy tech prompt, start the 60-second clock, and tick off the 3 target chunks as you weave them into your rant!
+              </p>
+            </div>
+            <button onclick="spinHotTake()" class="px-5 py-3 rounded-xl bg-terracotta hover:bg-terracotta/90 text-white text-sm font-semibold shadow-sm transition flex items-center gap-2 self-start">
+              <span>🎲 Spin New Hot Take</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 items-center">
+            <!-- Prompt & Checklist -->
+            <div class="lg:col-span-8 space-y-5">
+              <div class="bg-cream border border-borderWarm rounded-2xl p-5">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-muted">Your Hot-Take Topic</span>
+                <p id="rant-prompt-text" class="font-serif text-xl sm:text-2xl font-semibold text-charcoal mt-1.5 leading-snug">
+                  "Defend why having 50+ open browser tabs is actually a valid lifestyle choice."
+                </p>
+              </div>
+
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-sage mb-2.5">
+                  Mission: Check off these 3 chunks as you say them aloud
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="rant-chunk-checklist">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+
+            <!-- 60-Second Countdown Dial -->
+            <div class="lg:col-span-4 bg-sand/70 border border-borderWarm rounded-2xl p-6 text-center space-y-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-muted">Rant Countdown</span>
+              <div id="rant-timer-display" class="font-mono text-5xl font-bold text-charcoal tabular-nums">
+                01:00
+              </div>
+              <div class="flex items-center justify-center gap-2">
+                <button onclick="toggleRantTimer()" id="rant-start-btn" class="px-4 py-2 rounded-xl bg-charcoal text-white text-xs sm:text-sm font-semibold hover:bg-charcoal/90 transition">
+                  Start 60s
+                </button>
+                <button onclick="resetRantTimer()" class="px-3 py-2 rounded-xl bg-white border border-borderWarm text-xs sm:text-sm font-semibold text-muted hover:text-charcoal transition">
+                  Reset
+                </button>
+              </div>
+              <p id="rant-status-msg" class="text-xs text-muted">
+                Tip: Use a stalling filler if you need 2 seconds to think!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 5: POCKET RECAP & EXPORT (55–60 MIN)                -->
+    <!-- ========================================================= -->
+    <section id="stage-5" class="stage-panel hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-borderWarm pb-5">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-terracotta bg-terracottaLight px-2.5 py-1 rounded-lg mb-2">
+            Stage 05 • Personalized Takeaway (55–60 min)
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">
+            Your Pocket Phrase List
+          </h2>
+          <p class="text-sm sm:text-base text-muted mt-1 max-w-2xl">
+            Everything you starred in the Chunk Vault plus the live upgrades captured during today's conversation—ready to paste into Notion, Telegram, or your study journal.
+          </p>
+        </div>
+
+        <button onclick="copyPocketList()" id="copy-pocket-btn" class="self-start md:self-auto px-5 py-2.5 rounded-xl bg-sage hover:bg-sage/90 text-white text-sm font-semibold transition shadow-xs flex items-center gap-2">
+          <span>📋 Copy Pocket List for Notes</span>
+        </button>
+      </div>
+
+      <!-- Toast notification for clipboard copy -->
+      <div id="copy-toast" class="hidden bg-sageLight border border-sage/30 text-sage px-4 py-3 rounded-xl text-sm font-semibold">
+        ✓ Copied to clipboard! Ready to paste into your notes or chat.
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Column 1: Starred Vault Chunks -->
+        <div class="bg-white border border-borderWarm rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between border-b border-borderWarm pb-3">
+            <h3 class="font-serif text-lg font-semibold text-charcoal">★ Starred Vault Chunks</h3>
+            <span id="starred-count-label" class="text-xs font-bold px-2.5 py-1 rounded-full bg-terracottaLight text-terracotta">0 saved</span>
+          </div>
+          <div id="pocket-starred-list" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Column 2: Live Dogme Upgrades -->
+        <div class="bg-white border border-borderWarm rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between border-b border-borderWarm pb-3">
+            <h3 class="font-serif text-lg font-semibold text-charcoal">💬 Live Dogme Speech Upgrades</h3>
+            <span id="dogme-count-label" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sageLight text-sage">3 captured</span>
+          </div>
+          <div id="pocket-dogme-list" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Homework / 60-Second Voice Note Prompt -->
+      <div class="bg-sand/80 border border-borderWarm rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sage">Between-Lessons Micro-Habit</span>
+          <h4 class="font-serif text-lg font-semibold text-charcoal mt-0.5">60-Second Voice Note Challenge</h4>
+          <p class="text-sm text-muted mt-1">
+            Before Lesson 02, send a 1-minute voice note answering: <em>"What's the biggest time-waster on your phone right now, and how does it affect your mood?"</em> Try to drop 3 phrases from your Pocket List above.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- JAVASCRIPT APPLICATION LOGIC -->
+  <script>
+    // ==========================================
+    // 1. DATA & STATE INITIALIZATION
+    // ==========================================
+    let currentStage = 1;
+    let isTeacherMode = false;
+
+    // 60-Minute Main Lesson Timer
+    let lessonSecondsRemaining = 60 * 60;
+    let lessonTimerInterval = null;
+
+    // Stage 1: Cold Open Confession Cards
+    const confessionCards = [
+      {
+        id: 1,
+        tag: "Morning Reflex",
+        title: "Checking my phone before my feet even touch the floor",
+        quote: "I tell myself I'm just checking the time, and suddenly 25 minutes have vanished.",
+        followup: "What is the very first app you open in the morning, and how does it set the tone for the rest of your day?"
+      },
+      {
+        id: 2,
+        tag: "Tab Hoarder",
+        title: "Having 47 browser tabs open 'just in case'",
+        quote: "Closing a tab feels like admitting I'll never actually read that article I saved three weeks ago.",
+        followup: "Are you a clean-desktop minimalist or a chaotic tab-hoarder? What's sitting open in your browser right now?"
+      },
+      {
+        id: 3,
+        tag: "The Time Warp",
+        title: "'Just 5 minutes' turning into a 2-hour midnight spiral",
+        quote: "I clicked one short video at 11:30 PM and somehow ended up watching a documentary about deep-sea crabs at 1:45 AM.",
+        followup: "Tell me about the weirdest or most random topic the algorithm has sucked you into recently."
+      },
+      {
+        id: 4,
+        tag: "Phantom Buzz",
+        title: "Feeling my phone vibrate when it isn't even in my pocket",
+        quote: "Even when I put it on silent, my brain is still waiting for the next ping.",
+        followup: "When was the last time you went a whole afternoon completely offline—and did it feel relaxing or stressful?"
+      }
+    ];
+
+    // Stage 2: Dogme Emergent Capture Entries
+    let dogmeEntries = [
+      {
+        id: 101,
+        flat: "I spent a very long time watching random videos last night.",
+        upgrade: "I went down a massive rabbit hole last night.",
+        note: "Great for unexpected, absorbing time-sinks online.",
+        revealed: false
+      },
+      {
+        id: 102,
+        flat: "Constant notifications make me feel very annoyed and angry.",
+        upgrade: "Constant notifications drive me up the wall.",
+        note: "Punchy everyday hyperbole for strong irritation.",
+        revealed: false
+      },
+      {
+        id: 103,
+        flat: "It is difficult to stop looking at my phone before sleeping.",
+        upgrade: "I'm completely glued to my screen right before bed.",
+        note: "Natural collocation showing total absorption.",
+        revealed: false
+      }
+    ];
+
+    // Stage 3: The Chunk Vault (12 Curated Chunks across 3 Categories)
+    const chunkVaultData = [
+      // Tab A: Exaggeration & Hyperbole
+      {
+        id: "c1",
+        category: "hyperbole",
+        phrase: "glued to my screen",
+        stress: "GLUED to my SCREEN",
+        meaning: "Unable to stop looking at a phone, laptop, or TV.",
+        example: "I was glued to my screen all Sunday catching up on the news.",
+        register: "Expressive • Everyday"
+      },
+      {
+        id: "c2",
+        category: "hyperbole",
+        phrase: "go down a rabbit hole",
+        stress: "go DOWN a RAB-bit hole",
+        meaning: "Get sucked into researching or watching one thing after another for hours.",
+        example: "I started looking up one recipe and went down a two-hour rabbit hole.",
+        register: "Idiomatic • Vivid"
+      },
+      {
+        id: "c3",
+        category: "hyperbole",
+        phrase: "drive someone up the wall",
+        stress: "DRIVE me up the WALL",
+        meaning: "Make someone extremely annoyed, frustrated, or impatient.",
+        example: "Group chats that ping every ten seconds honestly drive me up the wall.",
+        register: "Hyperbole • Spoken"
+      },
+      {
+        id: "c4",
+        category: "hyperbole",
+        phrase: "forever and a day",
+        stress: "for-EV-er and a DAY",
+        meaning: "An exaggerated way to say something takes a very long time.",
+        example: "This software update is taking forever and a day to install.",
+        register: "Playful • Emphatic"
+      },
+      // Tab B: Vivid Collocations & Slang
+      {
+        id: "c5",
+        category: "collocations",
+        phrase: "doomscrolling",
+        stress: "DOOM-scrol-ling",
+        meaning: "Compulsively scrolling through bad news or negative social feeds.",
+        example: "I need to stop doomscrolling before bed—it ruins my sleep.",
+        register: "Modern • Digital Culture"
+      },
+      {
+        id: "c6",
+        category: "collocations",
+        phrase: "an endless scroll",
+        stress: "an END-less SCROLL",
+        meaning: "A feed designed so you never reach the bottom.",
+        example: "Once you open that app, you're trapped in an endless scroll.",
+        register: "Collocation • Natural"
+      },
+      {
+        id: "c7",
+        category: "collocations",
+        phrase: "a digital detox",
+        stress: "a DIG-i-tal DE-tox",
+        meaning: "A deliberate break from phones, social media, and screens.",
+        example: "We went to a cabin in the mountains for a weekend digital detox.",
+        register: "Collocation • Lifestyle"
+      },
+      {
+        id: "c8",
+        category: "collocations",
+        phrase: "fry my brain",
+        stress: "FRY my BRAIN",
+        meaning: "Make your mind feel exhausted, overstimulated, and unable to focus.",
+        example: "Six back-to-back video calls completely fried my brain today.",
+        register: "Casual • Expressive"
+      },
+      // Tab C: Stalling & Fluency Fillers
+      {
+        id: "c9",
+        category: "fillers",
+        phrase: "To be completely honest...",
+        stress: "To be com-PLETE-ly HON-est...",
+        meaning: "Smooth opener that buys thinking time before giving a candid opinion.",
+        example: "To be completely honest, I don't think I could last a week without maps on my phone.",
+        register: "Fluency Opener"
+      },
+      {
+        id: "c10",
+        category: "fillers",
+        phrase: "The thing is, I just...",
+        stress: "The THING is, I JUST...",
+        meaning: "Frames your core explanation naturally without pausing mid-sentence.",
+        example: "The thing is, I just use my phone to unwind when I'm too tired to read.",
+        register: "Discourse Marker"
+      },
+      {
+        id: "c11",
+        category: "fillers",
+        phrase: "Where was I going with this?",
+        stress: "WHERE was I GO-ing with this?",
+        meaning: "Graceful recovery phrase if you lose your train of thought mid-story.",
+        example: "Anyway—where was I going with this? Oh right, why I deleted Instagram.",
+        register: "Real-Time Recovery"
+      },
+      {
+        id: "c12",
+        category: "fillers",
+        phrase: "At the end of the day...",
+        stress: "At the END of the DAY...",
+        meaning: "Wraps up a long thought and lands your main conclusion cleanly.",
+        example: "At the end of the day, technology is a great servant but a terrible master.",
+        register: "Concluding Chunk"
+      }
+    ];
+
+    let activeChunkTab = "hyperbole";
+    let starredChunkIds = new Set(["c1", "c2", "c9"]); // Pre-star 3 starter examples so Stage 5 is immediately intuitive
+
+    // Stage 4, Exercise 1: Flat to Vivid Sentence Transformer
+    const transformerItems = [
+      {
+        id: "t1",
+        flat: "Looking at notifications all day makes me feel very annoyed.",
+        cue: "Use: drive someone up the wall",
+        neutral: "Getting constant notifications all day really irritates me.",
+        expressive: "Getting pinged with notifications all day honestly drives me up the wall!",
+        revealed: false
+      },
+      {
+        id: "t2",
+        flat: "I started reading one article and then spent two hours reading more.",
+        cue: "Use: go down a rabbit hole",
+        neutral: "One article led to another and I lost track of time for two hours.",
+        expressive: "I clicked one link and went down a massive two-hour rabbit hole.",
+        revealed: false
+      },
+      {
+        id: "t3",
+        flat: "Six hours of online meetings made my mind feel very tired.",
+        cue: "Use: fry my brain",
+        neutral: "Six hours of video calls left me mentally exhausted.",
+        expressive: "Six hours of back-to-back Zoom calls completely fried my brain.",
+        revealed: false
+      },
+      {
+        id: "t4",
+        flat: "He was looking at his phone during the entire dinner.",
+        cue: "Use: glued to his screen",
+        neutral: "He barely looked up from his phone throughout dinner.",
+        expressive: "He was practically glued to his screen the entire dinner!",
+        revealed: false
+      },
+      {
+        id: "t5",
+        flat: "I want to take a break from social media this weekend.",
+        cue: "Use: digital detox",
+        neutral: "I'm planning to stay off social media for a couple of days.",
+        expressive: "I'm doing a full digital detox this weekend—phone in a drawer!",
+        revealed: false
+      },
+      {
+        id: "t6",
+        flat: "I think people spend too much time on phones, in summary.",
+        cue: "Use: At the end of the day...",
+        neutral: "Overall, I believe most of us spend too much time online.",
+        expressive: "At the end of the day, we're all way too attached to our screens.",
+        revealed: false
+      }
+    ];
+
+    // Stage 4, Exercise 2: Collocation & Gap Match
+    const quizQuestions = [
+      {
+        id: "q1",
+        sentence: "I meant to check one message, and suddenly I went down a massive _____ hole.",
+        options: ["rabbit", "mouse", "fox"],
+        answer: "rabbit",
+        explanation: "'Go down a rabbit hole' comes from Alice in Wonderland—getting pulled into an endless detour."
+      },
+      {
+        id: "q2",
+        sentence: "My teenage nephew is completely glued _____ his screen every evening.",
+        options: ["on", "to", "at"],
+        answer: "to",
+        explanation: "The fixed collocation is 'glued to' (a screen, the TV, the news)."
+      },
+      {
+        id: "q3",
+        sentence: "Slow Wi-Fi when I'm trying to upload a file drives me up the _____.",
+        options: ["ceiling", "roof", "wall"],
+        answer: "wall",
+        explanation: "'Drive someone up the wall' is the standard idiom for extreme frustration."
+      },
+      {
+        id: "q4",
+        sentence: "After a stressful week online, I'm craving a weekend digital _____.",
+        options: ["cleanse", "detox", "wash"],
+        answer: "detox",
+        explanation: "'Digital detox' is the natural modern collocation for taking a break from devices."
+      },
+      {
+        id: "q5",
+        sentence: "Sorry, I lost my train of thought—where was I _____ with this?",
+        options: ["going", "getting", "taking"],
+        answer: "going",
+        explanation: "'Where was I going with this?' is a great natural filler to buy thinking time."
+      },
+      {
+        id: "q6",
+        sentence: "Scrolling through bad news at midnight—also known as _____—ruins my sleep.",
+        options: ["darkscrolling", "doomscrolling", "sadscrolling"],
+        answer: "doomscrolling",
+        explanation: "'Doomscrolling' refers to compulsively reading negative feeds late at night."
+      }
+    ];
+    let quizAnswers = {};
+
+    // Stage 4, Exercise 3: 60-Second Rant Spinner
+    const hotTakePrompts = [
+      "Defend why having 50+ open browser tabs is actually a valid lifestyle choice.",
+      "Explain why voice notes longer than 90 seconds should be illegal.",
+      "Argue for or against: 'Smartphone cameras have ruined live concerts.'",
+      "Confess your worst screen habit and convince me it's actually harmless.",
+      "Explain why 'Reply All' emails and constant group chat pings are modern torture."
+    ];
+    let currentHotTakeIndex = 0;
+    let rantTargetChunks = [];
+    let rantChecked = [false, false, false];
+    let rantSecondsRemaining = 60;
+    let rantTimerInterval = null;
+
+    // ==========================================
+    // 2. NAVIGATION & GLOBAL CONTROLS
+    // ==========================================
+    function switchStage(stageNum) {
+      currentStage = stageNum;
+      for (let i = 1; i <= 5; i++) {
+        const panel = document.getElementById(`stage-${i}`);
+        const navBtn = document.getElementById(`nav-stage-${i}`);
+        if (i === stageNum) {
+          panel.classList.remove("hidden");
+          navBtn.className = "stage-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border border-terracotta bg-terracotta text-white shadow-xs";
+        } else {
+          panel.classList.add("hidden");
+          navBtn.className = "stage-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border border-borderWarm bg-white text-muted hover:text-charcoal hover:bg-sand";
+        }
+      }
+      if (stageNum === 5) {
+        renderPocketRecap();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleTeacherMode() {
+      isTeacherMode = !isTeacherMode;
+      const notes = document.querySelectorAll(".teacher-note");
+      const label = document.getElementById("mode-label");
+      const indicator = document.getElementById("mode-indicator");
+      const btn = document.getElementById("teacher-mode-btn");
+
+      notes.forEach(note => {
+        if (isTeacherMode) {
+          note.classList.remove("hidden");
+        } else {
+          note.classList.add("hidden");
+        }
+      });
+
+      if (isTeacherMode) {
+        label.textContent = "Teacher Mode";
+        indicator.className = "w-2.5 h-2.5 rounded-full bg-sage";
+        btn.classList.add("border-sage", "bg-sageLight/40");
+      } else {
+        label.textContent = "Student View";
+        indicator.className = "w-2.5 h-2.5 rounded-full bg-muted";
+        btn.classList.remove("border-sage", "bg-sageLight/40");
+      }
+    }
+
+    // Main 60-Min Lesson Timer
+    function updateLessonTimerUI() {
+      const mins = Math.floor(lessonSecondsRemaining / 60);
+      const secs = lessonSecondsRemaining % 60;
+      document.getElementById("lesson-timer-display").textContent =
+        `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function toggleLessonTimer() {
+      const btn = document.getElementById("timer-toggle-btn");
+      if (lessonTimerInterval) {
+        clearInterval(lessonTimerInterval);
+        lessonTimerInterval = null;
+        btn.textContent = "Resume";
+      } else {
+        btn.textContent = "Pause";
+        lessonTimerInterval = setInterval(() => {
+          if (lessonSecondsRemaining > 0) {
+            lessonSecondsRemaining--;
+            updateLessonTimerUI();
+          } else {
+            clearInterval(lessonTimerInterval);
+            lessonTimerInterval = null;
+            btn.textContent = "Done";
+          }
+        }, 1000);
+      }
+    }
+
+    function resetLessonTimer() {
+      clearInterval(lessonTimerInterval);
+      lessonTimerInterval = null;
+      lessonSecondsRemaining = 60 * 60;
+      updateLessonTimerUI();
+      document.getElementById("timer-toggle-btn").textContent = "Start";
+    }
+
+    // ==========================================
+    // 3. STAGE 1: COLD OPEN RENDERING
+    // ==========================================
+    function renderConfessionCards() {
+      const grid = document.getElementById("confession-cards-grid");
+      grid.innerHTML = confessionCards.map(card => `
+        <div onclick="selectConfession(${card.id})" id="confession-card-${card.id}"
+          class="confession-card cursor-pointer bg-white border border-borderWarm hover:border-terracotta rounded-2xl p-5 shadow-xs transition group">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-sage bg-sageLight px-2.5 py-0.5 rounded-md">
+              ${card.tag}
+            </span>
+            <span class="text-xs text-muted group-hover:text-terracotta font-semibold transition">
+              Click to discuss →
+            </span>
+          </div>
+          <h3 class="font-serif text-lg font-semibold text-charcoal group-hover:text-terracotta transition">
+            "${card.title}"
+          </h3>
+          <p class="text-sm text-muted mt-2 italic leading-relaxed">
+            ${card.quote}
+          </p>
+        </div>
+      `).join("");
+    }
+
+    function selectConfession(id) {
+      const card = confessionCards.find(c => c.id === id);
+      if (!card) return;
+
+      document.querySelectorAll(".confession-card").forEach(el => {
+        el.classList.remove("border-terracotta", "ring-2", "ring-terracotta/20", "bg-terracottaLight/20");
+      });
+      const activeEl = document.getElementById(`confession-card-${id}`);
+      activeEl.classList.add("border-terracotta", "ring-2", "ring-terracotta/20", "bg-terracottaLight/20");
+
+      document.getElementById("active-confession-title").textContent = card.title;
+      document.getElementById("active-confession-followup").textContent = card.followup;
+    }
+
+    function updateRelatability(val) {
+      document.getElementById("relatability-badge").textContent = `Guilt Level: ${val} / 10`;
+    }
+
+    // ==========================================
+    // 4. STAGE 2: DOGME CAPTURE RENDERING
+    // ==========================================
+    function renderDogmeEntries() {
+      const container = document.getElementById("dogme-capture-list");
+      container.innerHTML = dogmeEntries.map(entry => `
+        <div class="bg-white border border-borderWarm rounded-2xl p-4 sm:p-5 shadow-xs transition">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <!-- Left: Flat / Literal -->
+            <div class="md:col-span-5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-muted">Original / Literal</span>
+              <p class="text-sm sm:text-base text-charcoal mt-1 font-medium">"${entry.flat}"</p>
+            </div>
+
+            <!-- Arrow Divider -->
+            <div class="md:col-span-1 flex md:justify-center">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-sand text-terracotta font-bold text-sm">
+                →
+              </span>
+            </div>
+
+            <!-- Right: Natural Upgrade -->
+            <div class="md:col-span-6">
+              ${entry.revealed ? `
+                <div class="bg-sageLight/60 border border-sage/30 rounded-xl p-3.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-sage">Natural Chunk Upgrade</span>
+                    <button onclick="removeDogmeEntry(${entry.id})" title="Remove entry" class="text-xs text-muted hover:text-terracotta">✕</button>
+                  </div>
+                  <p class="font-serif text-base sm:text-lg font-semibold text-charcoal mt-0.5">"${entry.upgrade}"</p>
+                  ${entry.note ? `<p class="text-xs text-muted mt-1">${entry.note}</p>` : ""}
+                </div>
+              ` : `
+                <button onclick="revealDogmeEntry(${entry.id})" class="w-full text-left px-4 py-3.5 rounded-xl border border-dashed border-terracotta/50 bg-terracottaLight/30 hover:bg-terracottaLight/60 transition flex items-center justify-between">
+                  <span class="text-sm font-semibold text-terracotta">Try upgrading aloud first, then click to reveal</span>
+                  <span class="text-xs font-bold text-terracotta">Reveal ✨</span>
+                </button>
+              `}
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function revealDogmeEntry(id) {
+      const item = dogmeEntries.find(e => e.id === id);
+      if (item) {
+        item.revealed = true;
+        renderDogmeEntries();
+      }
+    }
+
+    function addDogmeEntry() {
+      const flatInput = document.getElementById("dogme-flat-input");
+      const upgradeInput = document.getElementById("dogme-upgrade-input");
+      const flatVal = flatInput.value.trim();
+      const upgradeVal = upgradeInput.value.trim();
+
+      if (!flatVal || !upgradeVal) return;
+
+      dogmeEntries.unshift({
+        id: Date.now(),
+        flat: flatVal,
+        upgrade: upgradeVal,
+        note: "Captured live during today's conversation.",
+        revealed: true
+      });
+
+      flatInput.value = "";
+      upgradeInput.value = "";
+      renderDogmeEntries();
+    }
+
+    function removeDogmeEntry(id) {
+      dogmeEntries = dogmeEntries.filter(e => e.id !== id);
+      renderDogmeEntries();
+    }
+
+    // ==========================================
+    // 5. STAGE 3: CHUNK VAULT FLASHCARDS
+    // ==========================================
+    function filterChunkTab(category) {
+      activeChunkTab = category;
+      document.querySelectorAll(".chunk-tab-btn").forEach(btn => {
+        btn.className = "chunk-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white border border-borderWarm text-muted hover:text-charcoal transition";
+      });
+      const activeBtn = document.getElementById(`chunk-tab-${category}`);
+      activeBtn.className = "chunk-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-charcoal text-white shadow-xs transition";
+      renderChunkCards();
+    }
+
+    function renderChunkCards() {
+      const grid = document.getElementById("chunk-cards-grid");
+      const filtered = chunkVaultData.filter(c => c.category === activeChunkTab);
+
+      grid.innerHTML = filtered.map(chunk => {
+        const isStarred = starredChunkIds.has(chunk.id);
+        return `
+          <div class="perspective-1000 h-60">
+            <div id="flip-card-${chunk.id}" onclick="flipChunkCard('${chunk.id}')" class="transform-style-3d relative w-full h-full cursor-pointer">
+              
+              <!-- FRONT OF CARD -->
+              <div class="backface-hidden absolute inset-0 bg-white border border-borderWarm hover:border-terracotta/60 rounded-2xl p-6 shadow-xs flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-sage bg-sageLight px-2.5 py-1 rounded-lg">
+                    ${chunk.register}
+                  </span>
+                  <button onclick="event.stopPropagation(); toggleStarChunk('${chunk.id}')"
+                    class="px-3 py-1 rounded-full text-xs font-bold border transition ${isStarred ? 'bg-terracotta text-white border-terracotta' : 'bg-cream text-muted border-borderWarm hover:border-terracotta hover:text-terracotta'}">
+                    ${isStarred ? '★ Saved' : '☆ Save'}
+                  </button>
+                </div>
+
+                <div class="my-auto text-center px-2">
+                  <h3 class="font-serif text-2xl font-semibold text-charcoal">
+                    "${chunk.phrase}"
+                  </h3>
+                  <p class="text-xs text-muted mt-2">
+                    Tap card to see natural context &amp; rhythm ↻
+                  </p>
+                </div>
+
+                <div class="text-center">
+                  <span class="text-[11px] font-mono text-muted bg-sand px-2.5 py-1 rounded-md">
+                    Stress: ${chunk.stress}
+                  </span>
+                </div>
+              </div>
+
+              <!-- BACK OF CARD -->
+              <div class="backface-hidden rotate-y-180 absolute inset-0 bg-sand border border-terracotta/40 rounded-2xl p-6 shadow-xs flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-terracotta">In Natural Context</span>
+                  <button onclick="event.stopPropagation(); toggleStarChunk('${chunk.id}')"
+                    class="px-3 py-1 rounded-full text-xs font-bold border transition ${isStarred ? 'bg-terracotta text-white border-terracotta' : 'bg-white text-muted border-borderWarm'}">
+                    ${isStarred ? '★ Saved' : '☆ Save'}
+                  </button>
+                </div>
+
+                <div class="space-y-2.5 my-auto">
+                  <p class="text-xs sm:text-sm text-muted">
+                    <strong class="text-charcoal">Meaning:</strong> ${chunk.meaning}
+                  </p>
+                  <div class="bg-white border border-borderWarm rounded-xl p-3">
+                    <p class="text-sm font-medium text-charcoal italic">
+                      "${chunk.example}"
+                    </p>
+                  </div>
+                </div>
+
+                <div class="text-right">
+                  <span class="text-xs text-muted">Tap to flip back ↺</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        `;
+      }).join("");
+      updateSavedBadge();
+    }
+
+    function flipChunkCard(id) {
+      const card = document.getElementById(`flip-card-${id}`);
+      if (card) {
+        card.classList.toggle("rotate-y-180");
+      }
+    }
+
+    function toggleStarChunk(id) {
+      if (starredChunkIds.has(id)) {
+        starredChunkIds.delete(id);
+      } else {
+        starredChunkIds.add(id);
+      }
+      renderChunkCards();
+      if (currentStage === 5) {
+        renderPocketRecap();
+      }
+    }
+
+    function updateSavedBadge() {
+      document.getElementById("nav-saved-badge").textContent = starredChunkIds.size;
+    }
+
+    // ==========================================
+    // 6. STAGE 4: PRACTICE LAB (3 EXERCISES)
+    // ==========================================
+    function switchLabExercise(num) {
+      for (let i = 1; i <= 3; i++) {
+        const panel = document.getElementById(`lab-exercise-${i}`);
+        const tab = document.getElementById(`lab-tab-${i}`);
+        if (i === num) {
+          panel.classList.remove("hidden");
+          tab.className = "lab-tab-btn flex-1 min-w-[160px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-charcoal shadow-xs transition";
+        } else {
+          panel.classList.add("hidden");
+          tab.className = "lab-tab-btn flex-1 min-w-[160px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-muted hover:text-charcoal transition";
+        }
+      }
+    }
+
+    // Exercise 1: Sentence Transformer
+    function renderTransformerExercise() {
+      const grid = document.getElementById("transformer-grid");
+      grid.innerHTML = transformerItems.map((item, idx) => `
+        <div class="bg-white border border-borderWarm rounded-2xl p-5 shadow-xs flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold text-muted">Prompt 0${idx + 1}</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-terracottaLight text-terracotta">
+                ${item.cue}
+              </span>
+            </div>
+            <p class="text-sm sm:text-base font-medium text-charcoal bg-cream border border-borderWarm rounded-xl p-3">
+              "${item.flat}"
+            </p>
+          </div>
+
+          ${item.revealed ? `
+            <div class="space-y-2 pt-1">
+              <div class="p-3 rounded-xl bg-sand/70 border border-borderWarm">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-muted block">Option A • Neutral Idiomatic</span>
+                <p class="text-sm text-charcoal font-medium mt-0.5">"${item.neutral}"</p>
+              </div>
+              <div class="p-3 rounded-xl bg-sageLight/70 border border-sage/30">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-sage block">Option B • Expressive Hyperbole</span>
+                <p class="text-sm text-charcoal font-semibold mt-0.5">"${item.expressive}"</p>
+              </div>
+            </div>
+          ` : `
+            <button onclick="revealTransformer('${item.id}')" class="w-full py-2.5 px-4 rounded-xl bg-charcoal hover:bg-charcoal/90 text-white text-xs sm:text-sm font-semibold transition">
+              Say It Aloud → Compare with Native Upgrade
+            </button>
+          `}
+        </div>
+      `).join("");
+    }
+
+    function revealTransformer(id) {
+      const item = transformerItems.find(t => t.id === id);
+      if (item) {
+        item.revealed = true;
+        renderTransformerExercise();
+      }
+    }
+
+    // Exercise 2: Collocation & Gap Match
+    function renderCollocationQuiz() {
+      const grid = document.getElementById("collocation-quiz-grid");
+      let score = 0;
+
+      grid.innerHTML = quizQuestions.map((q, idx) => {
+        const selected = quizAnswers[q.id];
+        const isCorrect = selected === q.answer;
+        if (isCorrect) score++;
+
+        const displaySentence = selected
+          ? q.sentence.replace("_____", `<span class="underline decoration-2 font-bold ${isCorrect ? 'text-sage' : 'text-terracotta'}">${selected}</span>`)
+          : q.sentence.replace("_____", `<span class="inline-block w-16 border-b-2 border-charcoal/40 mx-1"></span>`);
+
+        return `
+          <div class="bg-white border border-borderWarm rounded-2xl p-5 shadow-xs space-y-3.5">
+            <span class="text-xs font-bold text-muted">Dialogue 0${idx + 1}</span>
+            <p class="text-sm sm:text-base font-medium text-charcoal leading-relaxed">
+              "${displaySentence}"
+            </p>
+            <div class="flex flex-wrap gap-2">
+              ${q.options.map(opt => {
+                let btnClass = "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition ";
+                if (!selected) {
+                  btnClass += "bg-cream border-borderWarm text-charcoal hover:border-terracotta";
+                } else if (opt === q.answer) {
+                  btnClass += "bg-sage text-white border-sage";
+                } else if (opt === selected && selected !== q.answer) {
+                  btnClass += "bg-terracotta text-white border-terracotta";
+                } else {
+                  btnClass += "bg-cream/50 border-borderWarm text-muted opacity-60";
+                }
+                return `<button onclick="answerCollocationQuiz('${q.id}', '${opt}')" class="${btnClass}">${opt}</button>`;
+              }).join("")}
+            </div>
+            ${selected ? `
+              <p class="text-xs ${isCorrect ? 'text-sage' : 'text-terracotta'} font-medium pt-1">
+                ${isCorrect ? '✓ Spot on! ' : '✗ Not quite. '}${q.explanation}
+              </p>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("quiz-score-badge").textContent = `Score: ${score} / ${quizQuestions.length}`;
+    }
+
+    function answerCollocationQuiz(qId, option) {
+      quizAnswers[qId] = option;
+      renderCollocationQuiz();
+    }
+
+    function resetCollocationQuiz() {
+      quizAnswers = {};
+      renderCollocationQuiz();
+    }
+
+    // Exercise 3: 60-Second Rant Spinner
+    function spinHotTake() {
+      currentHotTakeIndex = (currentHotTakeIndex + 1) % hotTakePrompts.length;
+      document.getElementById("rant-prompt-text").textContent = `"${hotTakePrompts[currentHotTakeIndex]}"`;
+
+      // Pick 3 random chunks from the vault
+      const shuffled = [...chunkVaultData].sort(() => 0.5 - Math.random());
+      rantTargetChunks = shuffled.slice(0, 3);
+      rantChecked = [false, false, false];
+      renderRantChecklist();
+      resetRantTimer();
+    }
+
+    function renderRantChecklist() {
+      if (rantTargetChunks.length === 0) {
+        rantTargetChunks = [chunkVaultData[0], chunkVaultData[2], chunkVaultData[8]];
+      }
+      const container = document.getElementById("rant-chunk-checklist");
+      container.innerHTML = rantTargetChunks.map((chunk, idx) => `
+        <button onclick="toggleRantCheck(${idx})"
+          class="p-3 rounded-xl border text-left transition flex items-center gap-2.5 ${rantChecked[idx] ? 'bg-sageLight border-sage text-sage font-semibold' : 'bg-white border-borderWarm text-charcoal hover:border-terracotta'}">
+          <span class="w-5 h-5 rounded-md flex items-center justify-center text-xs border ${rantChecked[idx] ? 'bg-sage text-white border-sage' : 'border-muted/40'}">
+            ${rantChecked[idx] ? '✓' : ''}
+          </span>
+          <span class="text-xs sm:text-sm leading-tight">${chunk.phrase}</span>
+        </button>
+      `).join("");
+    }
+
+    function toggleRantCheck(idx) {
+      rantChecked[idx] = !rantChecked[idx];
+      renderRantChecklist();
+    }
+
+    function updateRantTimerUI() {
+      const mins = Math.floor(rantSecondsRemaining / 60);
+      const secs = rantSecondsRemaining % 60;
+      document.getElementById("rant-timer-display").textContent =
+        `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function toggleRantTimer() {
+      const btn = document.getElementById("rant-start-btn");
+      const msg = document.getElementById("rant-status-msg");
+      if (rantTimerInterval) {
+        clearInterval(rantTimerInterval);
+        rantTimerInterval = null;
+        btn.textContent = "Resume";
+      } else {
+        btn.textContent = "Pause";
+        msg.textContent = "Go! Keep talking—use a filler if you need time to think.";
+        rantTimerInterval = setInterval(() => {
+          if (rantSecondsRemaining > 0) {
+            rantSecondsRemaining--;
+            updateRantTimerUI();
+          } else {
+            clearInterval(rantTimerInterval);
+            rantTimerInterval = null;
+            btn.textContent = "Time's Up!";
+            msg.textContent = "Awesome! How many of your 3 target chunks did you land?";
+          }
+        }, 1000);
+      }
+    }
+
+    function resetRantTimer() {
+      clearInterval(rantTimerInterval);
+      rantTimerInterval = null;
+      rantSecondsRemaining = 60;
+      updateRantTimerUI();
+      document.getElementById("rant-start-btn").textContent = "Start 60s";
+      document.getElementById("rant-status-msg").textContent = "Tip: Use a stalling filler if you need 2 seconds to think!";
+    }
+
+    // ==========================================
+    // 7. STAGE 5: POCKET RECAP & CLIPBOARD COPY
+    // ==========================================
+    function renderPocketRecap() {
+      const starredContainer = document.getElementById("pocket-starred-list");
+      const dogmeContainer = document.getElementById("pocket-dogme-list");
+
+      const savedChunks = chunkVaultData.filter(c => starredChunkIds.has(c.id));
+      document.getElementById("starred-count-label").textContent = `${savedChunks.length} saved`;
+      document.getElementById("dogme-count-label").textContent = `${dogmeEntries.length} captured`;
+
+      if (savedChunks.length === 0) {
+        starredContainer.innerHTML = `
+          <p class="text-sm text-muted italic py-4">
+            No chunks starred yet. Go back to Stage 3 (The Chunk Vault) and click "☆ Save" on your favorite expressions!
+          </p>
+        `;
+      } else {
+        starredContainer.innerHTML = savedChunks.map(c => `
+          <div class="p-3.5 rounded-xl bg-cream border border-borderWarm flex items-start justify-between gap-3">
+            <div>
+              <p class="font-serif font-semibold text-base text-charcoal">"${c.phrase}"</p>
+              <p class="text-xs text-muted mt-0.5 italic">${c.example}</p>
+            </div>
+            <button onclick="toggleStarChunk('${c.id}')" title="Remove from Pocket List" class="text-xs text-terracotta hover:underline font-semibold shrink-0">
+              Remove
+            </button>
+          </div>
+        `).join("");
+      }
+
+      dogmeContainer.innerHTML = dogmeEntries.map(d => `
+        <div class="p-3.5 rounded-xl bg-sageLight/40 border border-sage/25">
+          <p class="text-xs text-muted line-through">"${d.flat}"</p>
+          <p class="font-serif font-semibold text-base text-charcoal mt-0.5">→ "${d.upgrade}"</p>
+        </div>
+      `).join("");
+    }
+
+    function copyPocketList() {
+      const savedChunks = chunkVaultData.filter(c => starredChunkIds.has(c.id));
+      let text = "LESSON 01: DIGITAL OVERLOAD & SCREEN HABITS — POCKET PHRASE LIST\n";
+      text += "==============================================================\n\n";
+      text += "★ STARRED FLUENCY CHUNKS & IDIOMS:\n";
+      savedChunks.forEach(c => {
+        text += `• "${c.phrase}" — ${c.meaning}\n  Ex: "${c.example}"\n`;
+      });
+      text += "\n💬 LIVE DOGME SPEECH UPGRADES:\n";
+      dogmeEntries.forEach(d => {
+        text += `• "${d.flat}"  →  "${d.upgrade}"\n`;
+      });
+
+      // Fallback copy using temporary textarea + execCommand('copy') for universal iFrame compatibility
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        const toast = document.getElementById("copy-toast");
+        toast.classList.remove("hidden");
+        setTimeout(() => toast.classList.add("hidden"), 3500);
+      } catch (err) {
+        console.error("Copy failed", err);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // ==========================================
+    // 8. INITIAL RENDER ON LOAD
+    // ==========================================
+    window.addEventListener("DOMContentLoaded", () => {
+      renderConfessionCards();
+      selectConfession(1);
+      renderDogmeEntries();
+      renderChunkCards();
+      renderTransformerExercise();
+      renderCollocationQuiz();
+      renderRantChecklist();
+      renderPocketRecap();
+    });
+  </script>
+</body>
+</html>
